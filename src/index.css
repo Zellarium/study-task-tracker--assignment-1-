@@ -1,14 +1,16 @@
 :root {
   font-family: system-ui, sans-serif;
   line-height: 1.5;
-  color: #f3f2fa;
-  background: #101117;
-  color-scheme: dark;
+  color: #111;
+  background: #fff;
+  color-scheme: light;
 
-  --surface: #181a24;
-  --border: #34364a;
-  --muted: #b5b7cb;
-  --accent: #b7a8ff;
+  --green: #17633c;
+  --green-soft: #e8f4eb;
+  --line: #d6ddd7;
+  --muted: #4f5852;
+  --content-width: 60rem;
+  --page-gutter: clamp(1rem, 4vw, 2rem);
 }
 
 * {
@@ -24,6 +26,6 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--green);
   outline-offset: 3px;
 }
