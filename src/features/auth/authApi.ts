@@ -11,9 +11,30 @@ export type Registration = Credentials & { name: string };
 
 type Account = { profile: UserProfile; password: string };
 
-const accounts = new Map<string, Account>();
+export const demoAccountIds = {
+  development: 1,
+  research: 2,
+  coursework: 3,
+} as const;
+
+const demoProfiles: UserProfile[] = [
+  { id: demoAccountIds.development, name: "Камил", email: "dev@example.test" },
+  { id: demoAccountIds.research, name: "Алия", email: "research@example.test" },
+  {
+    id: demoAccountIds.coursework,
+    name: "Данияр",
+    email: "course@example.test",
+  },
+];
+
+const accounts = new Map<string, Account>(
+  demoProfiles.map((profile) => [
+    profile.email,
+    { profile, password: "demo1234" },
+  ]),
+);
 let activeAccount: Account | null = null;
-let nextUserId = 1;
+let nextUserId = Math.max(...demoProfiles.map(({ id }) => id)) + 1;
 
 function validName(value: string) {
   const name = value.trim();

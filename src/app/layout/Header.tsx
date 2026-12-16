@@ -15,12 +15,13 @@ export function Header() {
       <div className={styles.inner}>
         <h1 className={styles.brand}>Трекер учебных задач</h1>
 
-        <nav className={styles.navigation} aria-label="Основная навигация">
+        <div
+          className={styles.accountActions}
+          role="group"
+          aria-label="Действия с аккаунтом"
+        >
           {user ? (
             <>
-              <a className={styles.link} href="#tasks">
-                Задачи
-              </a>
               <button type="button" onClick={() => setDialogMode("profile")}>
                 Профиль · {user.name}
               </button>
@@ -38,7 +39,7 @@ export function Header() {
               </button>
             </>
           )}
-        </nav>
+        </div>
       </div>
 
       {dialogMode && (

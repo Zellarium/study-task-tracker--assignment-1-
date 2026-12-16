@@ -5,3 +5,9 @@ export type Task = {
   title: string;
   status: TaskStatus;
 };
+
+export const taskStatusLabels: Record<TaskStatus, string> = {
+  todo: "К выполнению",
+  in_progress: "В работе",
+  done: "Готово",
+};

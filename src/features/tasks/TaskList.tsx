@@ -1,16 +1,10 @@
-import type { Task, TaskStatus } from "./task";
+import { taskStatusLabels, type Task, type TaskStatus } from "./task";
 import styles from "./TaskList.module.css";
 
 type TaskListProps = {
   tasks: Task[];
   disabled?: boolean;
   onStatusChange: (id: number, status: TaskStatus) => void;
-};
-
-const statusLabels: Record<TaskStatus, string> = {
-  todo: "К выполнению",
-  in_progress: "В работе",
-  done: "Готово",
 };
 
 export function TaskList({
@@ -28,18 +22,33 @@ export function TaskList({
             <div className={styles.details}>
               <strong>{task.title}</strong>
               <span className={styles.badge} data-status={task.status}>
-                {statusLabels[task.status]}
+                {taskStatusLabels[task.status]}
               </span>
             </div>
 
-            <button
-              type="button"
-              className={styles.action}
-              disabled={disabled}
-              onClick={() => onStatusChange(task.id, isDone ? "todo" : "done")}
-            >
-              {isDone ? "Вернуть к выполнению" : "Завершить"}
-            </button>
+            <div className={styles.actions}>
+              {task.status === "todo" && (
+                <button
+                  type="button"
+                  className={styles.action}
+                  disabled={disabled}
+                  onClick={() => onStatusChange(task.id, "in_progress")}
+                >
+                  Взять в работу
+                </button>
+              )}
+
+              <button
+                type="button"
+                className={styles.action}
+                disabled={disabled}
+                onClick={() =>
+                  onStatusChange(task.id, isDone ? "todo" : "done")
+                }
+              >
+                {isDone ? "Вернуть к выполнению" : "Завершить"}
+              </button>
+            </div>
           </li>
         );
       })}
