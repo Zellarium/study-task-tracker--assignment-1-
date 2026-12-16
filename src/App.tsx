@@ -6,7 +6,8 @@ import { TasksPage, useTasks } from "./features/tasks";
 import styles from "./App.module.css";
 
 function Workspace() {
-  const { state, retry, saving, saveError, changeTaskStatus } = useTasks();
+  const { state, retry, saving, saveError, createTask, changeTaskStatus } =
+    useTasks();
 
   if (state.status === "loading") {
     return <p role="status">Загружаем задачи…</p>;
@@ -30,6 +31,7 @@ function Workspace() {
         tasks={state.tasks}
         saving={saving}
         saveError={saveError}
+        onCreateTask={createTask}
         onStatusChange={changeTaskStatus}
       />
     </>

@@ -1,32 +1,33 @@
-# React + TypeScript + Vite
+# Трекер учебных задач
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Одностраничное приложение для Assignment 1 на React, TypeScript и Vite. Пользователь может зарегистрироваться, изменить имя в профиле, добавить личную задачу, взять её в работу и завершить. Сводка показывает распределение задач по статусам и процент выполнения.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Нужен Node.js 22.12 или новее и npm. Запуск в режиме разработки:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Для проверки кода и сборки можно использовать `npm run lint` и `npm run build`
+
+## Демо-аккаунты
+
+Общий пароль — `demo1234`.
+
+| Почта | Набор задач |
+| --- | --- |
+| `dev@example.test` | Разработка · 8 задач |
+| `research@example.test` | Исследование · 7 задач |
+| `course@example.test` | Учебный проект · 6 задач |
+
+## Структура
+
+- `src/features/auth` — вход, регистрация, профиль и сессия в React Context.
+- `src/features/tasks` — форма создания, список, изменение статуса и хук `useTasks`.
+- `src/features/dashboard` — сводка и диаграмма по статусам.
+- `src/App.tsx` — передаёт один набор задач в список и сводку.
+
+Асинхронный mock API хранит данные в памяти вкладки. После перезагрузки восстанавливаются исходные демо-данные, а созданные задачи и новые аккаунты сбрасываются.

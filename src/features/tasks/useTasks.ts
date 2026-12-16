@@ -43,33 +43,46 @@ export function useTasks() {
     setAttempt((current) => current + 1);
   }
 
-  async function changeTaskStatus(id: number, status: TaskStatus) {
+  async function saveTask(request: () => Promise<Task>) {
     setSaving(true);
     setSaveError("");
 
     try {
-      const updatedTask = await tasksApi.updateMyTaskStatus(id, status);
+      const savedTask = await request();
 
       setState((current) => {
         if (current.status !== "ready") {
           return current;
         }
 
-        return {
-          status: "ready",
-          tasks: current.tasks.map((task) =>
-            task.id === id ? updatedTask : task,
-          ),
-        };
+        const exists = current.tasks.some((task) => task.id === savedTask.id);
+        const tasks = exists
+          ? current.tasks.map((task) =>
+              task.id === savedTask.id ? savedTask : task,
+            )
+          : [...current.tasks, savedTask];
+
+        return { status: "ready", tasks };
       });
+
+      return true;
     } catch (cause) {
       setSaveError(
-        cause instanceof Error ? cause.message : "Не удалось сохранить статус.",
+        cause instanceof Error ? cause.message : "Не удалось сохранить задачу.",
       );
+      return false;
     } finally {
       setSaving(false);
     }
   }
 
-  return { state, retry, saving, saveError, changeTaskStatus };
+  function createTask(title: string) {
+    return saveTask(() => tasksApi.createMyTask(title));
+  }
+
+  function changeTaskStatus(id: number, status: TaskStatus) {
+    void saveTask(() => tasksApi.updateMyTaskStatus(id, status));
+  }
+
+  return { state, retry, saving, saveError, createTask, changeTaskStatus };
 }

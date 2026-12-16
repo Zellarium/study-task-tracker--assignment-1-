@@ -69,6 +69,14 @@ const tasksByUser = new Map<number, Task[]>([
   ],
 ]);
 
+let nextTaskId =
+  Math.max(
+    0,
+    ...Array.from(tasksByUser.values())
+      .flat()
+      .map((task) => task.id),
+  ) + 1;
+
 function currentUserId() {
   const user = authApi.getCurrentUser();
 
@@ -85,6 +93,25 @@ export const tasksApi = {
     await waitForMockApi();
 
     return tasksByUser.get(userId) ?? [];
+  },
+
+  async createMyTask(title: string) {
+    const userId = currentUserId();
+    const name = title.trim();
+
+    if (!name) {
+      throw new Error("Введите название задачи.");
+    }
+
+    await waitForMockApi();
+
+    const task: Task = { id: nextTaskId, title: name, status: "todo" };
+    nextTaskId += 1;
+
+    const tasks = tasksByUser.get(userId) ?? [];
+    tasksByUser.set(userId, [...tasks, task]);
+
+    return task;
   },
 
   async updateMyTaskStatus(id: number, status: TaskStatus) {
