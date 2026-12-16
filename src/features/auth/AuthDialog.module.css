@@ -1,0 +1,42 @@
+.dialog {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+.dialog h2 {
+  margin: 0 0 1rem;
+}
+
+.form,
+.form label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form {
+  gap: 1rem;
+}
+
+.form input {
+  min-width: 0;
+  padding: 0.5rem;
+  font: inherit;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.error {
+  margin: 0;
+  color: #a11b1b;
+}

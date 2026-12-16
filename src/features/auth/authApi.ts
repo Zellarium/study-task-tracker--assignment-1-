@@ -1,0 +1,82 @@
+import { waitForMockApi } from "../../shared/api/waitForMockApi";
+
+export type UserProfile = {
+  id: number;
+  name: string;
+  email: string;
+};
+
+export type Credentials = { email: string; password: string };
+export type Registration = Credentials & { name: string };
+
+type Account = { profile: UserProfile; password: string };
+
+const accounts = new Map<string, Account>();
+let activeAccount: Account | null = null;
+let nextUserId = 1;
+
+function validName(value: string) {
+  const name = value.trim();
+
+  if (!name) {
+    throw new Error("Укажите имя.");
+  }
+
+  return name;
+}
+
+export const authApi = {
+  getCurrentUser() {
+    return activeAccount?.profile ?? null;
+  },
+
+  async register({ name, email, password }: Registration) {
+    await waitForMockApi();
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (accounts.has(normalizedEmail)) {
+      throw new Error("Аккаунт с такой почтой уже существует.");
+    }
+
+    const profile = {
+      id: nextUserId,
+      name: validName(name),
+      email: normalizedEmail,
+    };
+
+    nextUserId += 1;
+    activeAccount = { profile, password };
+    accounts.set(normalizedEmail, activeAccount);
+    return profile;
+  },
+
+  async login({ email, password }: Credentials) {
+    await waitForMockApi();
+
+    const account = accounts.get(email.trim().toLowerCase());
+
+    if (!account || account.password !== password) {
+      throw new Error("Неверная почта или пароль.");
+    }
+
+    activeAccount = account;
+    return account.profile;
+  },
+
+  async updateName(value: string) {
+    const account = activeAccount;
+    await waitForMockApi();
+
+    if (!account || account !== activeAccount) {
+      throw new Error("Войдите снова, чтобы изменить профиль.");
+    }
+
+    account.profile = { ...account.profile, name: validName(value) };
+    return account.profile;
+  },
+
+  logout() {
+    activeAccount = null;
+  },
+};

@@ -3,6 +3,7 @@ import styles from "./TaskList.module.css";
 
 type TaskListProps = {
   tasks: Task[];
+  disabled?: boolean;
   onStatusChange: (id: number, status: TaskStatus) => void;
 };
 
@@ -12,7 +13,11 @@ const statusLabels: Record<TaskStatus, string> = {
   done: "Готово",
 };
 
-export function TaskList({ tasks, onStatusChange }: TaskListProps) {
+export function TaskList({
+  tasks,
+  disabled = false,
+  onStatusChange,
+}: TaskListProps) {
   return (
     <ul className={styles.list}>
       {tasks.map((task) => {
@@ -30,6 +35,7 @@ export function TaskList({ tasks, onStatusChange }: TaskListProps) {
             <button
               type="button"
               className={styles.action}
+              disabled={disabled}
               onClick={() => onStatusChange(task.id, isDone ? "todo" : "done")}
             >
               {isDone ? "Вернуть к выполнению" : "Завершить"}

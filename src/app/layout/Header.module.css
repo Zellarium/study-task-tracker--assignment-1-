@@ -30,3 +30,19 @@
   font-weight: 650;
   text-decoration: none;
 }
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.navigation button {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: #fff;
+  color: var(--green);
+  cursor: pointer;
+}

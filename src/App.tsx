@@ -1,15 +1,31 @@
 import { Header } from "./app/layout/Header";
+import { AuthProvider } from "./features/auth/AuthProvider";
+import { useAuth } from "./features/auth/authContext";
 import { TasksPage } from "./features/tasks";
 import styles from "./App.module.css";
 
-export default function App() {
+function TrackerPage() {
+  const { user } = useAuth();
+
   return (
     <>
       <Header />
 
       <main id="tasks" className={styles.shell}>
-        <TasksPage />
+        {user ? (
+          <TasksPage key={user.id} />
+        ) : (
+          <p>Войдите или зарегистрируйтесь, чтобы открыть свои задачи.</p>
+        )}
       </main>
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <TrackerPage />
+    </AuthProvider>
   );
 }
